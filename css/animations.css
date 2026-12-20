@@ -1,0 +1,46 @@
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.65;
+    filter: brightness(0.8);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.4);
+  }
+}
+
+@keyframes spectrum-idle {
+  0%, 100% { transform: scaleY(0.2); }
+  50% { transform: scaleY(0.45); }
+}
+
+@keyframes spectrum-active {
+  0% { transform: scaleY(0.25); }
+  25% { transform: scaleY(0.9); }
+  50% { transform: scaleY(0.4); }
+  75% { transform: scaleY(1); }
+  100% { transform: scaleY(0.25); }
+}
+
+.status-active {
+  animation: pulse 2s infinite;
+}
+
+.spectrum-bar {
+  transform-origin: bottom;
+  animation: spectrum-idle 1.2s ease-in-out infinite;
+}
+
+.is-playing .spectrum-bar {
+  animation: spectrum-active 0.6s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
