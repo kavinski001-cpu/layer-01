@@ -84,3 +84,26 @@ small {
   color: var(--muted);
   letter-spacing: 2px;
 }
+.system-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.system-status .status-active {
+  color: var(--green);
+  text-shadow: 0 0 8px var(--green);
+}
+
+@media (max-width: 420px) {
+  .system-status {
+    gap: 7px;
+    font-size: 8px;
+  }
+}
