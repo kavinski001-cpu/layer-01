@@ -7,82 +7,63 @@ const LayerHistory = {
     const stats = LayerStorage.get("trackStats", {});
     const tracks = Object.entries(stats);
     const total = tracks.reduce((sum, [, t]) => sum + t.playCount, 0);
-
-    const sorted = [...tracks].sort(
-      (a, b) => b[1].playCount - a[1].playCount
-    );
-
-    const recent = [...tracks].sort(
-      (a, b) => new Date(b[1].lastPlayed) - new Date(a[1].lastPlayed)
-    );
-
-    const section = (name) => {
-      const heading = document.createElement("h3");
-      heading.textContent = name;
-      return heading;
-    };
-
-    const metric = (name, value) => {
-      const box = document.createElement("div");
-      box.className = "panel";
-      box.style.padding = "14px";
-      box.innerHTML = `<small>${name}</small>`;
-      const number = document.createElement("h2");
-      number.textContent = value;
-      box.append(number);
-      return box;
-    };
+    const sorted = [...tracks].sort((a, b) => b[1].playCount - a[1].playCount);
+    const recent = [...tracks].sort((a, b) => new Date(b[1].lastPlayed) - new Date(a[1].lastPlayed));
 
     page.replaceChildren();
 
-    const title = document.createElement("p");
-    title.className = "crt-glow";
-    title.textContent = "04 / LISTENING ARCHIVE";
-    page.append(title);
+    const heading = document.createElement("p");
+    heading.className = "crt-glow";
+    heading.textContent = "04 / LISTENING ARCHIVE";
+    page.append(heading);
 
     const metrics = document.createElement("div");
-    metrics.style.cssText =
-      "display:grid;grid-template-columns:repeat(3,1fr);gap:8px";
+    metrics.style.cssText = "display:grid;grid-template-columns:repeat(3,1fr);gap:8px";
 
-    metrics.append(
-      metric("TOTAL PLAYS", total),
-      metric("UNIQUE TRACKS", tracks.length),
-      metric("TOP PLAYS", sorted[0]?.[1].playCount || 0)
-    );
+    [
+      ["TOTAL PLAYS", total],
+      ["UNIQUE TRACKS", tracks.length],
+      ["TOP PLAYS", sorted[0]?.[1].playCount || 0]
+    ].forEach(([label, value]) => {
+      const box = document.createElement("div");
+      box.className = "panel";
+      box.style.padding = "12px";
+      const small = document.createElement("small");
+      small.textContent = label;
+      const number = document.createElement("h2");
+      number.textContent = value;
+      box.append(small, number);
+      metrics.append(box);
+    });
 
-    page.append(metrics, section("TOP TRACKS"));
+    page.append(metrics);
 
-    const addTrack = (track, count, date) => {
-      const row = document.createElement("div");
-      row.className = "panel";
-      row.style.cssText =
-        "display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:8px";
+    const addSection = (name, list) => {
+      const title = document.createElement("h3");
+      title.textContent = name;
+      page.append(title);
 
-      const img = document.createElement("img");
-      img.src = track.thumbnail;
-      img.alt = "";
-      img.width = 52;
-      img.height = 52;
-      img.style.objectFit = "cover";
+      list.forEach(([, track]) => {
+        const row = document.createElement("div");
+        row.className = "panel";
+        row.style.cssText = "display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:8px";
 
-      const info = document.createElement("div");
-      info.style.flex = "1";
+        const img = document.createElement("img");
+        img.src = track.thumbnail;
+        img.width = 52;
+        img.height = 52;
+        img.alt = "";
 
-      const name = document.createElement("div");
-      name.textContent = track.title;
+        const info = document.createElement("span");
+        info.style.flex = "1";
+        info.textContent = track.title;
 
-      const detail = document.createElement("small");
-      detail.textContent = date
-        ? new Date(date).toLocaleString()
-        : "";
+        const count = document.createElement("strong");
+        count.textContent = `${track.playCount}×`;
 
-      info.append(name, detail);
-
-      const plays = document.createElement("strong");
-      plays.textContent = `${count}×`;
-
-      row.append(img, info, plays);
-      page.append(row);
+        row.append(img, info, count);
+        page.append(row);
+      });
     };
 
     if (!tracks.length) {
@@ -92,20 +73,17 @@ const LayerHistory = {
       return;
     }
 
-    sorted.slice(0, 10).forEach(([, track]) => {
-      addTrack(track, track.playCount, track.lastPlayed);
-    });
-
-    page.append(section("RECENTLY PLAYED"));
-
-    recent.slice(0, 15).forEach(([, track]) => {
-      addTrack(track, track.playCount, track.lastPlayed);
-    });
+    addSection("TOP TRACKS", sorted.slice(0, 10));
+    addSection("RECENTLY PLAYED", recent.slice(0, 15));
   },
 
   init() {
     document.querySelector('[data-nav="history"]')
       ?.addEventListener("click", () => this.render());
+
+    window.addEventListener("layer01:history-update", () => {
+      this.render();
+    });
   }
 };
 
