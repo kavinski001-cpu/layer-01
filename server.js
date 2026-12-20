@@ -1,10 +1,23 @@
+
 import express from "express";
 
 const app = express();
 app.use(express.json());
 
+// Allow the Player frontend to contact this Backend.
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || "";
+const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY || "";
+
 const CREATOR_USERNAME = (process.env.CREATOR_USERNAME || "serpentlover").replace(/^@/, "");
 const CHANNEL_URL = process.env.CHANNEL_URL || "https://t.me/layer01musicplayer";
 const WEBAPP_URL = process.env.WEBAPP_URL || "";
@@ -22,10 +35,84 @@ async function telegram(method, body) {
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body)
   });
+
   const data = await response.json();
-  if (!data.ok) console.error(`Telegram ${method} failed:`, data.description);
+
+  if (!data.ok) {
+    console.error(`Telegram ${method} failed:`, data.description);
+  }
+
   return data;
 }
+
+// YouTube search endpoint
+app.get("/api/search", async (req, res) => {
+  const query = String(req.query.q || "").trim();
+
+  if (!query) {
+    return res.status(400).json({
+      error: "Search query is required."
+    });
+  }
+
+  if (query.length > 200) {
+    return res.status(400).json({
+      error: "Search query is too long."
+    });
+  }
+
+  if (!YOUTUBE_API_KEY) {
+    return res.status(503).json({
+      error: "YouTube API is not configured on the server."
+    });
+  }
+
+  try {
+    const params = new URLSearchParams({
+      part: "snippet",
+      type: "video",
+      maxResults: "10",
+      q: query,
+      key: YOUTUBE_API_KEY
+    });
+
+    const response = await fetch(
+      `https://www.googleapis.com/youtube/v3/search?${params}`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("YouTube API error:", data.error?.code || response.status);
+
+      return res.status(502).json({
+        error: "YouTube search failed."
+      });
+    }
+
+    const results = (data.items || [])
+      .filter(item => item.id?.videoId)
+      .map(item => ({
+        videoId: item.id.videoId,
+        title: item.snippet?.title || "",
+        channelTitle: item.snippet?.channelTitle || "",
+        thumbnail:
+          item.snippet?.thumbnails?.high?.url ||
+          item.snippet?.thumbnails?.medium?.url ||
+          item.snippet?.thumbnails?.default?.url ||
+          ""
+      }));
+
+    return res.json({ results });
+
+  } catch (error) {
+    console.error("Search request failed:", error.message);
+
+    return res.status(500).json({
+      error: "Internal search error."
+    });
+  }
+});
 
 function welcomeText() {
   return [
@@ -47,14 +134,19 @@ function welcomeText() {
 async function handleMessage(message) {
   const chatId = message.chat?.id;
   const text = (message.text || "").trim();
+
   if (!chatId || !text.startsWith("/")) return;
 
   const command = text.split(/\s+/)[0].split("@")[0].toLowerCase();
 
   if (command === "/start") {
     const reply_markup = WEBAPP_URL ? {
-      inline_keyboard: [[{ text: "OPEN LAYER_01", web_app: { url: WEBAPP_URL } }]]
+      inline_keyboard: [[{
+        text: "OPEN LAYER_01",
+        web_app: { url: WEBAPP_URL }
+      }]]
     } : undefined;
+
     return telegram("sendMessage", {
       chat_id: chatId,
       text: welcomeText(),
@@ -125,14 +217,21 @@ async function handleMessage(message) {
   }
 }
 
-app.get("/", (_req, res) => res.status(200).send("LAYER_01 bot backend online"));
+app.get("/", (_req, res) => {
+  res.status(200).send("LAYER_01 bot backend online");
+});
 
 app.post("/telegram-webhook", async (req, res) => {
   if (WEBHOOK_SECRET) {
     const supplied = req.get("x-telegram-bot-api-secret-token");
-    if (supplied !== WEBHOOK_SECRET) return res.sendStatus(401);
+
+    if (supplied !== WEBHOOK_SECRET) {
+      return res.sendStatus(401);
+    }
   }
+
   res.sendStatus(200);
+
   try {
     await handleMessage(req.body?.message);
   } catch (error) {
@@ -141,16 +240,21 @@ app.post("/telegram-webhook", async (req, res) => {
 });
 
 const port = Number(process.env.PORT || 3000);
+
 app.listen(port, async () => {
   console.log(`LAYER_01 bot backend listening on ${port}`);
+
   const publicUrl = process.env.RENDER_EXTERNAL_URL;
+
   if (publicUrl) {
     const webhookUrl = `${publicUrl}/telegram-webhook`;
+
     await telegram("setWebhook", {
       url: webhookUrl,
       ...(WEBHOOK_SECRET ? { secret_token: WEBHOOK_SECRET } : {}),
       allowed_updates: ["message"]
     });
+
     console.log("Telegram webhook configured.");
   } else {
     console.warn("RENDER_EXTERNAL_URL not found; configure webhook after deployment.");
