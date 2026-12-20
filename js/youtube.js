@@ -60,6 +60,7 @@ const LayerYouTube = {
     };
 
     LayerStorage.set("trackStats", stats);
+    window.dispatchEvent(new Event("layer01:history-update"));
 
     let player = document.getElementById("youtube-player");
 
