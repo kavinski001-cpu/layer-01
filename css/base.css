@@ -33,3 +33,32 @@ a {
   background: var(--green);
   color: var(--bg);
 }
+nav.panel {
+  background: rgba(2, 10, 4, 0.94);
+  border-top: 1px solid var(--green-dim);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 -5px 25px rgba(57, 255, 117, 0.08);
+  z-index: 1000;
+}
+
+nav.panel button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 10px 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+nav.panel button.active {
+  color: var(--green);
+  border-color: var(--green-dim);
+  background: rgba(57, 255, 117, 0.08);
+  text-shadow: 0 0 8px var(--green);
+}
+
+nav.panel button:active {
+  transform: scale(0.94);
+}
