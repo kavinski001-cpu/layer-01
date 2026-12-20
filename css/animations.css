@@ -268,3 +268,29 @@ body.is-playing::after {
     animation: none !important;
   }
 }
+
+/* BREAKCORE INTENSITY */
+
+body[data-chaos="normal"].is-playing main {
+  animation-duration: .35s;
+}
+
+body[data-chaos="chaos"].is-playing main {
+  animation-duration: .18s;
+}
+
+body[data-chaos="overdrive"].is-playing main {
+  animation-duration: .09s;
+}
+
+body[data-chaos="overdrive"].is-playing header.panel {
+  animation-duration: .2s;
+}
+
+body[data-chaos="overdrive"].is-playing [data-page="player"] .panel {
+  animation-duration: .16s;
+}
+
+body[data-chaos="overdrive"].is-playing .brand-name {
+  animation-duration: .15s;
+}
