@@ -1,0 +1,35 @@
+:root {
+  --bg: #020502;
+  --panel: #07100a;
+  --green: #39ff75;
+  --green-dim: #176b36;
+  --text: #c8ffd5;
+  --muted: #64836c;
+  --border: rgba(57, 255, 117, 0.2);
+  --font: monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--green);
+}
+
+::selection {
+  background: var(--green);
+  color: var(--bg);
+}
