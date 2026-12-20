@@ -1,0 +1,11 @@
+{
+  "name": "LAYER_01",
+  "short_name": "LAYER_01",
+  "description": "A music player from the Wired.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020502",
+  "theme_color": "#071a0b",
+  "orientation": "portrait",
+  "icons": []
+}
