@@ -79,4 +79,20 @@ main {
 button {
   -webkit-tap-highlight-color: transparent;
 }
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
 
+.brand-name {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
+
+.brand-version {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
