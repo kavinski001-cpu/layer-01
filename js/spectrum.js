@@ -1,8 +1,8 @@
 const LayerSpectrum = {
   canvas: null,
   ctx: null,
-  bars: 48,
-  values: [],
+  bars: 48, values: [],
+mode: "spectrum",
 
   init(canvas) {
     if (!canvas) return false;
