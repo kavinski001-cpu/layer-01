@@ -198,3 +198,73 @@ header.panel {
     scroll-behavior: auto !important;
   }
 }
+
+/* LAYER_01 — BREAKCORE OVERDRIVE */
+
+body.is-playing main {
+  animation: overdrive-shake .18s infinite;
+}
+
+body.is-playing header.panel {
+  animation: overdrive-header .7s infinite;
+}
+
+body.is-playing .brand-name {
+  animation: overdrive-title .35s infinite;
+}
+
+body.is-playing [data-page="player"] .panel {
+  animation: overdrive-panel .5s infinite;
+}
+
+body.is-playing .visualizer-controls button.active {
+  animation: overdrive-button .3s infinite;
+}
+
+body.is-playing::after {
+  animation: overdrive-flash 1.4s infinite;
+}
+
+@keyframes overdrive-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1px, -1px); }
+  50% { transform: translate(-1px, 1px); }
+  75% { transform: translate(1px, 1px); }
+}
+
+@keyframes overdrive-header {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(2px); }
+  60% { transform: translateX(-2px); }
+}
+
+@keyframes overdrive-title {
+  0%, 100% { transform: skewX(0); }
+  25% { transform: skewX(5deg) translateX(2px); }
+  50% { transform: skewX(-4deg) translateX(-2px); }
+  75% { transform: skewX(2deg); }
+}
+
+@keyframes overdrive-panel {
+  0%, 100% { filter: brightness(1); }
+  40% { filter: brightness(1.7); }
+  70% { filter: brightness(.8); }
+}
+
+@keyframes overdrive-button {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+
+@keyframes overdrive-flash {
+  0%, 88%, 100% { opacity: 0; }
+  90% { opacity: .18; }
+  92% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.is-playing,
+  body.is-playing * {
+    animation: none !important;
+  }
+}
