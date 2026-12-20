@@ -9,10 +9,9 @@ const Layer01 = {
     this.currentPage = page;
 
     document.querySelectorAll("[data-page]").forEach((element) => {
-      element.classList.toggle(
-        "active",
-        element.dataset.page === page
-      );
+      const active = element.dataset.page === page;
+      element.hidden = !active;
+      element.classList.toggle("active", active);
     });
 
     document.querySelectorAll("[data-nav]").forEach((element) => {
