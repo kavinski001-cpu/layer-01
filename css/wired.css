@@ -46,3 +46,41 @@ body::after {
   96% { transform: translateX(-1px); }
   97% { transform: translateX(0); }
 }
+main {
+  padding-top: 24px;
+}
+
+[data-page] h2 {
+  color: var(--green);
+  font-size: 19px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(57, 255, 117, 0.4);
+}
+
+[data-page] p {
+  letter-spacing: 1px;
+  line-height: 1.7;
+}
+
+[data-page="player"] .panel {
+  min-height: 240px;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+[data-page="player"] .panel h2 {
+  font-size: 25px;
+  margin: 25px 0 8px;
+}
+
+#spectrum {
+  display: block;
+  margin-top: 25px;
+  border-bottom: 1px solid var(--green-dim);
+}
+
+small {
+  color: var(--muted);
+  letter-spacing: 2px;
+}
