@@ -132,3 +132,26 @@ small {
     font-size: 8px;
   }
 }
+.visualizer-controls {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.visualizer-controls button {
+  background: transparent;
+  border: 1px solid var(--green-dim);
+  color: var(--muted);
+  padding: 8px 10px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.visualizer-controls button.active {
+  color: var(--green);
+  border-color: var(--green);
+  background: rgba(57,255,117,.08);
+  text-shadow: 0 0 8px var(--green);
+}
