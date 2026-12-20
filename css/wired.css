@@ -188,3 +188,43 @@ small {
   background: rgba(57,255,117,.1);
   box-shadow: 0 0 10px rgba(57,255,117,.2);
 }
+
+.youtube-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.youtube-search input {
+  flex: 1;
+  min-width: 0;
+  background: #020502;
+  border: 1px solid var(--green-dim);
+  color: var(--green);
+  padding: 12px;
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+}
+
+.youtube-search input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 12px rgba(57,255,117,.2);
+}
+
+.youtube-search button {
+  background: rgba(57,255,117,.08);
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 10px 16px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+#search-results {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
