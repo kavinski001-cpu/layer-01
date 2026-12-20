@@ -1,3 +1,4 @@
+
 const LayerYouTube = {
   api: "https://layer-010.onrender.com/api/search",
 
@@ -9,13 +10,12 @@ const LayerYouTube = {
       const response = await fetch(
         `${this.api}?q=${encodeURIComponent(query)}`
       );
-
-      if (!response.ok) throw new Error("Search failed");
+      if (!response.ok) throw new Error("HTTP " + response.status);
 
       const data = await response.json();
-      this.render(data.results);
+      this.render(data.results || data);
     } catch (error) {
-      results.textContent = "CONNECTION ERROR";
+      results.textContent = "ERROR: " + error.message;
     }
   },
 
@@ -28,7 +28,7 @@ const LayerYouTube = {
       return;
     }
 
-    tracks.forEach((track) => {
+    tracks.forEach(track => {
       const item = document.createElement("button");
       item.className = "track-result";
 
@@ -40,17 +40,26 @@ const LayerYouTube = {
       info.textContent = track.title;
 
       item.append(image, info);
-
-      item.addEventListener("click", () => {
-        this.play(track);
-      });
-
+      item.addEventListener("click", () => this.play(track));
       results.append(item);
     });
   },
 
   play(track) {
     if (!/^[a-zA-Z0-9_-]{11}$/.test(track.videoId)) return;
+
+    const stats = LayerStorage.get("trackStats", {});
+    const id = track.videoId;
+
+    stats[id] = {
+      title: track.title,
+      channel: track.channelTitle,
+      thumbnail: track.thumbnail,
+      playCount: (stats[id]?.playCount || 0) + 1,
+      lastPlayed: new Date().toISOString()
+    };
+
+    LayerStorage.set("trackStats", stats);
 
     let player = document.getElementById("youtube-player");
 
@@ -63,10 +72,10 @@ const LayerYouTube = {
     }
 
     player.src =
-      `https://www.youtube-nocookie.com/embed/${track.videoId}?autoplay=1`;
+      `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
 
-    const title = document.querySelector(".track-description");
-    if (title) title.textContent = track.title;
+    document.querySelector(".track-description").textContent =
+      `${track.title} / PLAYED ${stats[id].playCount} TIMES`;
   },
 
   init() {
@@ -79,7 +88,7 @@ const LayerYouTube = {
       if (input.value.trim()) this.search(input.value.trim());
     });
 
-    input.addEventListener("keydown", (event) => {
+    input.addEventListener("keydown", event => {
       if (event.key === "Enter" && input.value.trim()) {
         this.search(input.value.trim());
       }
