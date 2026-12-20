@@ -13,7 +13,7 @@ const LayerYouTube = {
       if (!response.ok) throw new Error("Search failed");
 
       const data = await response.json();
-      this.render(data);
+      this.render(data.results);
     } catch (error) {
       results.textContent = "CONNECTION ERROR";
     }
