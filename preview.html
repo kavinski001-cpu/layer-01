@@ -30,9 +30,16 @@
     <section data-page="player" class="active">
       <p class="crt-glow">01 / PLAYER</p>
       <div class="panel" style="padding:20px">
-        <p>NOW TRANSMITTING</p>
-        <h2>NO SIGNAL</h2>
-        <p>Waiting for audio source...</p>
+        <div class="track-state">
+  <span class="state-dot"></span>
+  <span>NO ACTIVE TRANSMISSION</span>
+</div>
+
+<h2>NO SIGNAL</h2>
+
+<p class="track-description">
+  Waiting for audio source...
+</p>
         <canvas id="spectrum" style="width:100%;height:100px"></canvas>
         <p>VISUALIZER / PREVIEW MODE</p>
       </div>
