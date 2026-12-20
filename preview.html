@@ -97,6 +97,15 @@
 
       LayerSpectrum.init(document.getElementById("spectrum"));
       LayerSpectrum.start();
+            document.querySelectorAll("[data-visualizer]").forEach((button) => {
+        button.addEventListener("click", () => {
+          LayerSpectrum.setMode(button.dataset.visualizer);
+
+          document.querySelectorAll("[data-visualizer]").forEach((item) => {
+            item.classList.toggle("active", item === button);
+          });
+        });
+      });
     });
   </script>
 </body>
