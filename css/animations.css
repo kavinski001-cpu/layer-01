@@ -1,7 +1,10 @@
+/* LAYER_01 — ANIMATION SYSTEM */
+
+/* Basic pulse */
 @keyframes pulse {
   0%, 100% {
-    opacity: 0.65;
-    filter: brightness(0.8);
+    opacity: .65;
+    filter: brightness(.8);
   }
   50% {
     opacity: 1;
@@ -9,37 +12,188 @@
   }
 }
 
+/* Spectrum */
 @keyframes spectrum-idle {
-  0%, 100% { transform: scaleY(0.2); }
-  50% { transform: scaleY(0.45); }
+  0%, 100% { transform: scaleY(.2); }
+  50% { transform: scaleY(.45); }
 }
 
 @keyframes spectrum-active {
-  0% { transform: scaleY(0.25); }
-  25% { transform: scaleY(0.9); }
-  50% { transform: scaleY(0.4); }
+  0% { transform: scaleY(.25); }
+  25% { transform: scaleY(.9); }
+  50% { transform: scaleY(.4); }
   75% { transform: scaleY(1); }
-  100% { transform: scaleY(0.25); }
+  100% { transform: scaleY(.25); }
+}
+
+/* CRT flicker */
+@keyframes layer-flicker {
+  0%, 96%, 98%, 100% { opacity: 1; }
+  97% { opacity: .72; }
+  99% { opacity: .88; }
+}
+
+/* Random-looking digital distortion */
+@keyframes layer-glitch {
+  0%, 88%, 91%, 94%, 100% {
+    transform: translateX(0) skewX(0);
+    filter: none;
+  }
+  89% {
+    transform: translateX(2px) skewX(3deg);
+    filter: brightness(1.5);
+  }
+  90% {
+    transform: translateX(-2px);
+    filter: hue-rotate(35deg);
+  }
+  92% {
+    transform: translateX(1px) skewX(-2deg);
+  }
+  93% {
+    transform: translateX(-1px);
+  }
+}
+
+/* Scanlines */
+@keyframes layer-scan-flicker {
+  0%, 100% { opacity: .55; }
+  50% { opacity: .48; }
+  97% { opacity: .68; }
+}
+
+/* Glitch slices */
+@keyframes layer-glitch-top {
+  0%, 93%, 100% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(0 0 100% 0);
+  }
+  94% {
+    opacity: .85;
+    transform: translateX(3px);
+    clip-path: inset(15% 0 70% 0);
+  }
+  95% {
+    opacity: .7;
+    transform: translateX(-2px);
+    clip-path: inset(40% 0 45% 0);
+  }
+  96% { opacity: 0; }
+}
+
+@keyframes layer-glitch-bottom {
+  0%, 95%, 100% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(100% 0 0 0);
+  }
+  96% {
+    opacity: .8;
+    transform: translateX(-3px);
+    clip-path: inset(68% 0 12% 0);
+  }
+  97% {
+    opacity: .6;
+    transform: translateX(2px);
+    clip-path: inset(82% 0 5% 0);
+  }
+  98% { opacity: 0; }
+}
+
+/* Main title */
+.brand-name {
+  position: relative;
+  display: inline-block;
+  animation: layer-glitch 8s infinite;
+}
+
+.brand-name::before,
+.brand-name::after {
+  content: "LAYER_01";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.brand-name::before {
+  color: #c8ffd5;
+  text-shadow: -2px 0 #39ff75;
+  animation: layer-glitch-top 7s infinite;
+}
+
+.brand-name::after {
+  color: #39ff75;
+  text-shadow: 2px 0 #176b36;
+  animation: layer-glitch-bottom 7s infinite;
+}
+
+/* Existing CRT overlay */
+body::before {
+  animation: layer-scan-flicker 6s infinite;
+}
+
+/* Interface flicker */
+header.panel {
+  animation: layer-flicker 9s infinite;
 }
 
 .status-active {
   animation: pulse 2s infinite;
 }
 
+.state-dot {
+  animation: pulse 1.5s infinite;
+}
+
+/* Optional effects for future elements */
+.glitch {
+  animation: layer-glitch 4s infinite;
+}
+
+.flicker {
+  animation: layer-flicker 3s infinite;
+}
+
+.glitch-heavy {
+  animation: layer-glitch 2s infinite;
+  filter: contrast(1.2);
+}
+
+.signal-noise {
+  position: relative;
+  overflow: hidden;
+}
+
+.signal-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(57, 255, 117, .12) 3px
+  );
+  animation: layer-flicker 1.5s infinite;
+}
+
+/* Playing state */
 .spectrum-bar {
   transform-origin: bottom;
   animation: spectrum-idle 1.2s ease-in-out infinite;
 }
 
 .is-playing .spectrum-bar {
-  animation: spectrum-active 0.6s ease-in-out infinite alternate;
+  animation: spectrum-active .6s ease-in-out infinite alternate;
 }
 
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
