@@ -3,6 +3,11 @@ const LayerSpectrum = {
   ctx: null,
   bars: 48, values: [],
 mode: "spectrum",
+  isPlaying: false,
+
+setPlaying(state) {
+  this.isPlaying = state;
+},
 
   setMode(mode) {
   if (!["spectrum", "waveform", "oscilloscope"].includes(mode)) return;
