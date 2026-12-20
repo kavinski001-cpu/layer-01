@@ -4,6 +4,11 @@ const LayerSpectrum = {
   bars: 48, values: [],
 mode: "spectrum",
 
+  setMode(mode) {
+  if (!["spectrum", "waveform", "oscilloscope"].includes(mode)) return;
+  this.mode = mode;
+  this.draw();
+},
   init(canvas) {
     if (!canvas) return false;
 
