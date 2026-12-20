@@ -155,3 +155,36 @@ small {
   background: rgba(57,255,117,.08);
   text-shadow: 0 0 8px var(--green);
 }
+
+.chaos-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.chaos-controls span {
+  width: 100%;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.chaos-controls button {
+  background: transparent;
+  border: 1px solid var(--green-dim);
+  color: var(--muted);
+  padding: 8px 10px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.chaos-controls button.active {
+  color: var(--green);
+  border-color: var(--green);
+  background: rgba(57,255,117,.1);
+  box-shadow: 0 0 10px rgba(57,255,117,.2);
+}
