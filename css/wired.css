@@ -1,0 +1,48 @@
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.18) 3px
+  );
+  opacity: 0.55;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 998;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(0, 20, 5, 0.45) 100%
+  );
+}
+
+.crt-glow {
+  text-shadow: 0 0 5px var(--green), 0 0 14px rgba(57, 255, 117, 0.35);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 0 18px rgba(57, 255, 117, 0.06);
+}
+
+.glitch {
+  animation: glitch 4s infinite;
+}
+
+@keyframes glitch {
+  0%, 94%, 100% { transform: translateX(0); }
+  95% { transform: translateX(1px); }
+  96% { transform: translateX(-1px); }
+  97% { transform: translateX(0); }
+}
